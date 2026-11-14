@@ -1,0 +1,6 @@
+{
+  "name": "SHA-256 Horizon Unitary & AMPS Firewall Analyzer",
+  "description": "Interactive quantum circuit resource estimator and Theorem 2.1 Grover-Petz complexity workbench for the reversible 64-round SHA-256 horizon unitary.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
