@@ -11,6 +11,7 @@ import { ComponentSchematic } from './components/ComponentSchematic';
 import { RoundTraceChart } from './components/RoundTraceChart';
 import { HorizonRegisterMap } from './components/HorizonRegisterMap';
 import { FirewallComplexityChart } from './components/FirewallComplexityChart';
+import { GoogleDriveWorkspace } from './components/GoogleDriveWorkspace';
 
 const DEFAULT_CONFIG: AnalyzerConfig = {
   adder: 'cuccaro',
@@ -79,8 +80,8 @@ export default function App() {
     });
   };
 
-  const handleExportSpec = () => {
-    const payload = {
+  const specPayload = useMemo(
+    () => ({
       specification: 'Reversible 64-Round SHA-256 Horizon Unitary',
       timestamp: new Date().toISOString(),
       configuration: config,
@@ -99,8 +100,12 @@ export default function App() {
         evaporationTimeSteps: firewallBound.evapTimeSteps,
         censorshipRatio: firewallBound.censorshipRatio.formatted,
       },
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+    }),
+    [config, activeSummary, cuccaroSummary, draperSummary, firewallBound]
+  );
+
+  const handleExportSpec = () => {
+    const blob = new Blob([JSON.stringify(specPayload, null, 2)], {
       type: 'application/json',
     });
     const url = URL.createObjectURL(blob);
@@ -149,6 +154,12 @@ export default function App() {
               className="hover:text-slate-900 dark:hover:text-slate-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Firewall Bound
+            </a>
+            <a
+              href="#drive"
+              className="hover:text-slate-900 dark:hover:text-slate-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              Google Drive
             </a>
           </nav>
 
@@ -577,6 +588,11 @@ export default function App() {
               draperSummary={draperSummary}
               bound={firewallBound}
               onChangeHorizonN={handleHorizonNChange}
+            />
+
+            <GoogleDriveWorkspace
+              currentSpecPayload={specPayload}
+              onApplyConfiguration={(nextConfig) => setConfig(nextConfig)}
             />
           </div>
         </div>
